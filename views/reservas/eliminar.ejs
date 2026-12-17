@@ -1,0 +1,67 @@
+<section>
+    <h1>Eliminar reserva</h1>
+
+    <p>
+        <%= seccion %>
+    </p>
+
+    <% if (error) { %>
+        <p class="mensaje-error" role="alert">
+            <%= error %>
+        </p>
+        <% } %>
+
+            <h2>Datos de la reserva</h2>
+
+            <p>
+                <strong>ID:</strong>
+                <%= reserva.id %>
+            </p>
+
+            <p>
+                <strong>Estudiante:</strong>
+                <%= reserva.estudiante %>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <%= reserva.email %>
+            </p>
+
+            <p>
+                <strong>Sala:</strong>
+                <%= reserva.sala %>
+            </p>
+
+            <p>
+                <strong>Fecha:</strong>
+                <%= reserva.fecha %>
+            </p>
+
+            <p>
+                <strong>Turno:</strong>
+                <%= reserva.turno %>
+            </p>
+
+            <p>
+                <strong>Personas:</strong>
+                <%= reserva.personas %>
+            </p>
+
+            <p>
+                <strong>Estado:</strong>
+                <%= reserva.estado %>
+            </p>
+
+            <p class="mensaje-error">
+                Atención: esta acción es permanente y no se puede deshacer.
+            </p>
+
+            <form action="/reservas/<%= reserva.id %>/eliminar" method="POST">
+                <input type="hidden" name="confirmar" value="si">
+
+                <button type="submit">Confirmar eliminación</button>
+
+                <a href="/reservas">Cancelar</a>
+            </form>
+</section>

@@ -1,0 +1,42 @@
+
+<section>
+    <h1>Crear cuenta</h1>
+
+    <p>Completá tus datos para registrarte.</p>
+
+    <% if (error) { %>
+        <p class="mensaje-error" role="alert">
+            <%= error %>
+        </p>
+    <% } %>
+
+    <form action="/auth/registro" method="POST">
+        <div>
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="<%= valores?.email || "" %>"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="clave">Contraseña</label>
+            <input
+                type="password"
+                id="clave"
+                name="clave"
+                minlength="12"
+                maxlength="72"
+                required
+            >
+            <small>
+                Debe tener al menos 12 caracteres y no superar los 72 bytes.
+            </small>
+        </div>
+
+        <button type="submit">Registrarme</button>
+    </form>
+</section>

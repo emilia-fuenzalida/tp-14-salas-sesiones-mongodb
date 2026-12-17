@@ -1,0 +1,121 @@
+
+<section>
+    <h1>Editar reserva</h1>
+
+    <p><%= seccion %></p>
+
+    <% if (error) { %>
+        <p class="mensaje-error" role="alert">
+            <%= error %>
+        </p>
+    <% } %>
+
+    <form action="/reservas/<%= reserva.id %>/editar" method="POST">
+
+        <div>
+            <label for="estudiante">Estudiante</label>
+            <input
+                type="text"
+                id="estudiante"
+                name="estudiante"
+                value="<%= reserva.estudiante || "" %>"
+            >
+        </div>
+
+        <div>
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="<%= reserva.email || "" %>"
+            >
+        </div>
+
+        <div>
+            <label for="sala">Sala</label>
+            <select id="sala" name="sala">
+
+                <option value="Sala Norte"
+                    <%= reserva.sala === "Sala Norte" ? "selected" : "" %>>
+                    Sala Norte
+                </option>
+
+                <option value="Sala Sur"
+                    <%= reserva.sala === "Sala Sur" ? "selected" : "" %>>
+                    Sala Sur
+                </option>
+
+                <option value="Sala Multimedia"
+                    <%= reserva.sala === "Sala Multimedia" ? "selected" : "" %>>
+                    Sala Multimedia
+                </option>
+
+            </select>
+        </div>
+
+        <div>
+            <label for="fecha">Fecha</label>
+            <input
+                type="date"
+                id="fecha"
+                name="fecha"
+                value="<%= typeof reserva.fecha === 'string' ? reserva.fecha.slice(0, 10) : reserva.fecha.toISOString().slice(0, 10) %>"
+            >
+        </div>
+
+        <div>
+            <label for="turno">Turno</label>
+            <select id="turno" name="turno">
+
+                <option value="Mañana"
+                    <%= reserva.turno === "Mañana" ? "selected" : "" %>>
+                    Mañana
+                </option>
+
+                <option value="Tarde"
+                    <%= reserva.turno === "Tarde" ? "selected" : "" %>>
+                    Tarde
+                </option>
+
+                <option value="Noche"
+                    <%= reserva.turno === "Noche" ? "selected" : "" %>>
+                    Noche
+                </option>
+
+            </select>
+        </div>
+
+        <div>
+            <label for="personas">Cantidad de personas</label>
+            <input
+                type="number"
+                id="personas"
+                name="personas"
+                value="<%= reserva.personas %>"
+            >
+        </div>
+
+        <div>
+            <label for="estado">Estado</label>
+            <select id="estado" name="estado">
+
+                <option value="pendiente"
+                    <%= reserva.estado === "pendiente" ? "selected" : "" %>>
+                    Pendiente
+                </option>
+
+                <option value="confirmada"
+                    <%= reserva.estado === "confirmada" ? "selected" : "" %>>
+                    Confirmada
+                </option>
+
+            </select>
+        </div>
+
+        <button type="submit">Guardar cambios</button>
+
+        <a href="/reservas/<%= reserva.id %>">Cancelar</a>
+
+    </form>
+</section>
